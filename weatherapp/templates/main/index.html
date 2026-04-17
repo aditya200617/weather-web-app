@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/bootswatch/5.2.3/cerulean/bootstrap.min.css"
+        integrity="sha512-1rXsIsq9uaj3bxRth2+Mw1slRDxuPzGlfJ8PaLmkO3/OtvCL7jVQrdxaC1VvCmCzKRMdKu0pmbCtqQz/3/xORA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    
+    <title>Weather App</title>
+
+    <style>
+        .desc {
+            background-color: rgb(39,117,161);
+            color: whitesmoke;
+            border-radius: 6px;
+            padding: 2px 6px;
+        }
+
+        .jumbotron {
+            text-align: center;
+            margin-top: -50px;
+        }
+
+        .weather-card {
+            max-width: 600px;
+            margin: auto;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top navbar-dark bg-dark">
+        <div class="container">
+            <a href="../" class="navbar-brand">Weather App 
+                <span style="color:rgb(39,117,161);"><strong> - Django Framework</strong></span>
+            </a>
+            <a href="https://openweathermap.org" class="navbar-tech">OpenWeather - Get Your API</a>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <div class="jumbotron mt-5 pt-5">
+        <h1 class="display-5">Weather Desktop App</h1>
+        <h5>Using Python Language and Django Framework</h5>
+        <img src="{% static 'images/pngegg.png' %}" style="width:200px; margin-bottom: -50px;">
+    </div>
+
+    <!-- Search Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary mt-4">
+        <div class="container">
+            <form method="post" class="w-100">
+                {% csrf_token %}
+                <div class="input-group">
+                    <input type="text" class="form-control" name="city"
+                        placeholder="Choose Your City..." value="{{ city|default_if_none:'' }}">
+                    <button type="submit" class="btn btn-light">Search</button>
+                </div>
+            </form>
+        </div>
+    </nav>
+
+    <!-- Weather Data Card -->
+    <div class="container mt-5">
+        {% if country_code and coordinate and temp and pressure and humidity %}
+        <div class="card weather-card text-dark bg-light mb-4">
+            <div class="card-body">
+                <h4 class="mb-4">Weather in <strong>{{ city }}</strong></h4>
+                <h5><span class="desc">Country code:</span> &nbsp;{{ country_code }}</h5>
+                <h5><span class="desc">Coordinates [lon, lat]:</span> &nbsp;{{ coordinate }}</h5>
+                <h5><span class="desc">Temperature (°C):</span> &nbsp;{{ temp }}</h5>
+                <h5><span class="desc">Pressure:</span> &nbsp;{{ pressure }}</h5>
+                <h5><span class="desc">Humidity:</span> &nbsp;{{ humidity }}</h5>
+                <h5><span class="desc">Forecast:</span> &nbsp;{{ main }}</h5>
+                <h5><span class="desc">Description:</span> &nbsp;{{ description }}</h5>
+                <!-- Optional Weather Icon
+                <img src="https://openweathermap.org/img/w/{{ icon }}.png" alt="Weather Icon" style="width:70px">
+                -->
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
